@@ -1,0 +1,82 @@
+/* === Shared styles for all pages === */
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: #f7f5f0;
+  color: #2c2c2c;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* === Top navigation === */
+.nav {
+  background: #b03a2e;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo {
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+}
+.nav-logo span { opacity: 0.85; font-weight: 400; }
+.nav-links {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.15); color: white; }
+.nav-links a.active { background: white; color: #b03a2e; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #b03a2e;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.subtitle {
+  text-align: center;
+  color: #777;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+/* Preposition pills (used in both pages) */
+.prep {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 0 2px;
+}
+.prep-a { background: #fde8e6; color: #b03a2e; }
+.prep-de { background: #e3edf8; color: #1e4c87; }
+.prep-none { background: #ebebeb; color: #555; }
+
+@media (max-width: 600px) {
+  .nav { flex-wrap: wrap; gap: 10px; }
+  .nav-links { width: 100%; justify-content: center; margin-left: 0; }
+}

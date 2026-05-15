@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточки — Verbes avec à et de</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: linear-gradient(135deg, #f7f5f0 0%, #ece4d0 100%); }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 20px; }
+  .mode-switch {
+    display: flex;
+    gap: 0;
+    margin-bottom: 14px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .mode-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 9px;
+    transition: all 0.15s;
+    color: #777;
+  }
+  .mode-btn.active { background: #b03a2e; color: white; }
+  .filters {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .filter-btn {
+    padding: 6px 14px;
+    border: 2px solid #d4cdb8;
+    background: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { background: #f0ead8; }
+  .filter-btn.active { background: #2c5e2c; color: white; border-color: #2c5e2c; }
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 0 6px;
+    font-size: 14px;
+    color: #555;
+  }
+  .stat-correct { color: #2c5e2c; font-weight: 600; }
+  .stat-wrong { color: #b03a2e; font-weight: 600; }
+  .progress {
+    height: 6px;
+    background: #e0d8c5;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2c5e2c, #4a8a4a);
+    transition: width 0.3s;
+  }
+  .card {
+    background: white;
+    border-radius: 18px;
+    padding: 40px 30px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .card-meaning { color: #888; font-size: 15px; margin-bottom: 18px; font-style: italic; }
+  .card-verb { font-size: 32px; font-weight: 700; color: #b03a2e; margin-bottom: 12px; }
+  .card-construction { color: #555; font-size: 18px; margin-bottom: 10px; }
+  .card-blank {
+    display: inline-block;
+    background: #f0ead8;
+    padding: 2px 12px;
+    border-radius: 6px;
+    color: #b03a2e;
+    font-weight: bold;
+    min-width: 50px;
+  }
+  .card-example {
+    color: #777;
+    font-size: 15px;
+    font-style: italic;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed #ddd;
+    width: 100%;
+  }
+  .answer-btns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ans-btn {
+    padding: 16px 8px;
+    border: 2px solid #d4cdb8;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  .ans-btn:hover:not(.disabled) { background: #f0ead8; transform: translateY(-2px); }
+  .ans-btn.correct { background: #d4f0d4; border-color: #2c5e2c; color: #2c5e2c; }
+  .ans-btn.wrong { background: #fde2de; border-color: #b03a2e; color: #b03a2e; }
+  .ans-btn.disabled { pointer-events: none; opacity: 0.6; }
+  .ans-btn.show-correct { background: #d4f0d4; border-color: #2c5e2c; color: #2c5e2c; opacity: 1; }
+  .nav-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .nav-btn {
+    padding: 12px 24px;
+    border: 2px solid #b03a2e;
+    background: white;
+    color: #b03a2e;
+    border-radius: 24px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { background: #b03a2e; color: white; }
+  .nav-btn.primary { background: #b03a2e; color: white; }
+  .nav-btn.primary:hover { background: #931f15; border-color: #931f15; }
+  .nav-btn.next {
+    background: #2c5e2c;
+    color: white;
+    border-color: #2c5e2c;
+    padding: 12px 32px;
+    font-size: 15px;
+  }
+  .nav-btn.next:hover { background: #1f4520; border-color: #1f4520; }
+  .flip-card { perspective: 1000px; width: 100%; cursor: pointer; }
+  .flip-inner {
+    position: relative;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+    min-height: 280px;
+  }
+  .flip-inner.flipped { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+  }
+  .flip-back { transform: rotateY(180deg); }
+  .hint { color: #aaa; font-size: 13px; margin-top: 16px; }
+  .done-screen {
+    text-align: center;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .done-emoji { font-size: 60px; margin-bottom: 12px; }
+  .done-score { font-size: 22px; margin-bottom: 20px; }
+  .keyboard-hints {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    margin-top: 14px;
+  }
+  .keyboard-hints kbd {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: inherit;
+    font-size: 11px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">🇫🇷 Verbes <span>à / de</span></a>
+  <div class="nav-links">
+    <a href="index.html">Главная</a>
+    <a href="table.html">Таблица</a>
+    <a href="flashcards.html" class="active">Карточки</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <h1 style="font-size:24px;margin-top:10px">Карточки для тренировки</h1>
+  <p class="subtitle">Тренируй предлоги или перевод</p>
+
+  <div class="mode-switch">
+    <button class="mode-btn active" data-mode="prep">Какой предлог?</button>
+    <button class="mode-btn" data-mode="translation">Перевод (flip)</button>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">Все</button>
+    <button class="filter-btn" data-filter="a">только à</button>
+    <button class="filter-btn" data-filter="de">только de</button>
+    <button class="filter-btn" data-filter="both">оба</button>
+    <button class="filter-btn" data-filter="hard">сложные ⚠️</button>
+  </div>
+
+  <div class="stats">
+    <span>Карточка <span id="current">1</span> из <span id="total">0</span></span>
+    <span><span class="stat-correct">✓ <span id="correct">0</span></span> · <span class="stat-wrong">✗ <span id="wrong">0</span></span></span>
+  </div>
+
+  <div class="progress"><div class="progress-bar" id="progress"></div></div>
+
+  <!-- Prep mode -->
+  <div id="prep-mode">
+    <div class="card" id="prep-card">
+      <div class="card-meaning" id="prep-meaning">—</div>
+      <div class="card-verb" id="prep-verb">—</div>
+      <div class="card-construction" id="prep-construction">—</div>
+      <div class="card-example hidden" id="prep-example"></div>
+    </div>
+
+    <div class="answer-btns">
+      <button class="ans-btn" data-answer="a">à</button>
+      <button class="ans-btn" data-answer="de">de</button>
+      <button class="ans-btn" data-answer="both">à + de</button>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn" id="prep-skip">Пропустить →</button>
+      <button class="nav-btn next hidden" id="prep-next">Дальше →</button>
+    </div>
+
+    <div class="keyboard-hints">
+      <kbd>1</kbd> à · <kbd>2</kbd> de · <kbd>3</kbd> оба · <kbd>Space</kbd> / <kbd>→</kbd> дальше
+    </div>
+  </div>
+
+  <!-- Translation mode -->
+  <div id="trans-mode" class="hidden">
+    <div class="flip-card" id="flip-card">
+      <div class="flip-inner" id="flip-inner">
+        <div class="flip-front">
+          <div class="card">
+            <div class="card-meaning">Как переводится?</div>
+            <div class="card-verb" id="trans-verb">—</div>
+            <div class="card-construction" id="trans-construction">—</div>
+            <div class="hint">👆 Кликни, чтобы перевернуть</div>
+          </div>
+        </div>
+        <div class="flip-back">
+          <div class="card">
+            <div class="card-meaning">Перевод</div>
+            <div class="card-verb" style="color:#2c5e2c" id="trans-meaning">—</div>
+            <div class="card-example" id="trans-example"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn" id="trans-wrong">Не знал ✗</button>
+      <button class="nav-btn primary" id="trans-correct">Знал ✓</button>
+    </div>
+
+    <div class="keyboard-hints">
+      <kbd>Space</kbd> перевернуть · <kbd>←</kbd> не знал · <kbd>→</kbd> знал
+    </div>
+  </div>
+
+  <!-- Done screen -->
+  <div id="done" class="done-screen hidden">
+    <div class="done-emoji">🎉</div>
+    <div class="done-score">Готово!<br><span id="final-score"></span></div>
+    <button class="nav-btn primary" id="restart">Начать заново 🔄</button>
+  </div>
+</div>
+
+<script>
+const verbs = [
+  {v:"accepter", c:"___ faire qqch", prep:"de", ru:"соглашаться (сделать)", ex:"J'accepte <b>de</b> faire un gâteau."},
+  {v:"acheter", c:"qqch ___ qqn", prep:"a", ru:"покупать (у/для кого)", ex:"J'achète des fleurs <b>à</b> ma mère."},
+  {v:"aider", c:"qqn ___ faire qqch", prep:"a", ru:"помогать (кому делать)", ex:"J'aide Marius <b>à</b> construire sa maison."},
+  {v:"apporter", c:"qqch ___ qqn", prep:"a", ru:"приносить (что кому)", ex:"J'apporte un cadeau <b>à</b> Marie."},
+  {v:"apprendre", c:"___ faire qqch", prep:"a", ru:"учиться (делать)", ex:"J'apprends <b>à</b> nager."},
+  {v:"arrêter", c:"___ faire qqch", prep:"de", ru:"прекращать", ex:"Il a arrêté <b>de</b> fumer."},
+  {v:"arriver", c:"___ faire qqch", prep:"a", ru:"суметь / удаваться", ex:"Je n'arrive pas <b>à</b> dormir."},
+  {v:"assister", c:"___ qqch", prep:"a", ru:"присутствовать на", ex:"Nous assistons <b>à</b> la conférence."},
+  {v:"avoir besoin", c:"___ qqch / qqn", prep:"de", ru:"нуждаться в", ex:"J'ai besoin <b>de</b> repos."},
+  {v:"avoir envie", c:"___ qqch", prep:"de", ru:"хотеть, желать", ex:"J'ai envie <b>d'</b>un café."},
+  {v:"avoir peur", c:"___ qqch / qqn", prep:"de", ru:"бояться", ex:"Elle a peur <b>des</b> chiens."},
+  {v:"choisir", c:"___ faire qqch", prep:"de", ru:"выбирать (делать)", ex:"J'ai choisi <b>de</b> partir."},
+  {v:"commander", c:"___ qqn ___ faire qqch", prep:"both", ru:"приказывать / заказывать", ex:"Il commande <b>à</b> ses soldats <b>de</b> partir.", hard:true},
+  {v:"commencer", c:"___ faire qqch", prep:"a", ru:"начинать (делать)", ex:"Il commence <b>à</b> pleuvoir."},
+  {v:"conseiller", c:"___ qqn ___ faire qqch", prep:"both", ru:"советовать (кому делать)", ex:"Je te conseille <b>de</b> te reposer.", hard:true},
+  {v:"continuer", c:"___ faire qqch", prep:"both", ru:"продолжать (à или de)", ex:"Il continue <b>à</b>/<b>de</b> travailler.", hard:true},
+  {v:"croire", c:"___ qqch / qqn", prep:"a", ru:"верить в", ex:"Je crois <b>à</b> la chance."},
+  {v:"décider", c:"___ faire qqch", prep:"de", ru:"решать (что-то сделать)", ex:"J'ai décidé <b>de</b> changer de travail."},
+  {v:"déconseiller", c:"___ qqn ___ faire qqch", prep:"both", ru:"отсоветовать", ex:"Je te déconseille <b>de</b> sortir.", hard:true},
+  {v:"demander", c:"___ qqn ___ faire qqch", prep:"both", ru:"просить (кого сделать)", ex:"Je demande <b>à</b> Paul <b>de</b> m'aider.", hard:true},
+  {v:"dire", c:"___ qqn ___ faire qqch", prep:"both", ru:"говорить / велеть", ex:"Je lui dis <b>de</b> venir.", hard:true},
+  {v:"discuter", c:"___ qqch / qqn", prep:"de", ru:"обсуждать", ex:"Nous discutons <b>du</b> projet."},
+  {v:"donner", c:"qqch ___ qqn", prep:"a", ru:"давать (что кому)", ex:"Je donne ce livre <b>à</b> ma sœur."},
+  {v:"échouer", c:"___ qqch", prep:"a", ru:"провалиться", ex:"Il a échoué <b>à</b> l'examen."},
+  {v:"écrire", c:"___ qqn", prep:"a", ru:"писать (кому)", ex:"J'écris <b>à</b> ma grand-mère."},
+  {v:"emporter", c:"qqch ___ qqn", prep:"a", ru:"забирать (у кого)", ex:"Il a emporté tous mes livres."},
+  {v:"emprunter", c:"qqch ___ qqn", prep:"a", ru:"занимать (у кого)", ex:"J'emprunte 10€ <b>à</b> mon ami.", hard:true},
+  {v:"encourager", c:"qqn ___ faire qqch", prep:"a", ru:"поощрять", ex:"Elle m'encourage <b>à</b> continuer."},
+  {v:"envisager", c:"___ faire qqch", prep:"de", ru:"планировать", ex:"J'envisage <b>de</b> déménager."},
+  {v:"envoyer", c:"qqch ___ qqn", prep:"a", ru:"отправлять", ex:"J'envoie un message <b>à</b> Léa."},
+  {v:"essayer", c:"___ faire qqch", prep:"de", ru:"пытаться, пробовать", ex:"J'essaie <b>de</b> comprendre."},
+  {v:"éviter", c:"___ faire qqch", prep:"de", ru:"избегать (делать)", ex:"Évite <b>de</b> manger trop sucré."},
+  {v:"faire attention", c:"___ qqch / qqn", prep:"a", ru:"обращать внимание", ex:"Fais attention <b>à</b> la voiture !"},
+  {v:"faire confiance", c:"___ qqn / qqch", prep:"a", ru:"доверять", ex:"Je fais confiance <b>à</b> mes amis."},
+  {v:"féliciter", c:"qqn ___ faire qqch", prep:"de", ru:"поздравлять (с)", ex:"Je te félicite <b>de</b> ta réussite.", hard:true},
+  {v:"finir", c:"___ faire qqch", prep:"de", ru:"заканчивать", ex:"J'ai fini <b>de</b> manger."},
+  {v:"interdire", c:"___ qqn ___ faire qqch", prep:"both", ru:"запрещать (кому делать)", ex:"On interdit <b>aux</b> enfants <b>de</b> jouer.", hard:true},
+  {v:"inviter", c:"qqn ___ faire qqch", prep:"a", ru:"приглашать", ex:"Je t'invite <b>à</b> dîner."},
+  {v:"jouer", c:"___ qqch (игра/спорт)", prep:"a", ru:"играть (в игру)", ex:"Je joue <b>au</b> tennis.", hard:true},
+  {v:"jouer", c:"___ qqch (инструмент)", prep:"de", ru:"играть (на инструменте)", ex:"Je joue <b>du</b> piano.", hard:true},
+  {v:"manquer", c:"___ qqn", prep:"a", ru:"скучать по (Tu me manques)", ex:"Tu me manques.", hard:true},
+  {v:"manquer", c:"___ qqch", prep:"de", ru:"не хватать (чего-то)", ex:"Je manque <b>de</b> temps.", hard:true},
+  {v:"obliger", c:"qqn ___ faire qqch", prep:"a", ru:"обязывать", ex:"Il m'oblige <b>à</b> travailler.", hard:true},
+  {v:"offrir", c:"qqch ___ qqn", prep:"a", ru:"дарить", ex:"J'offre des fleurs <b>à</b> ma mère."},
+  {v:"oublier", c:"___ faire qqch", prep:"de", ru:"забывать (сделать)", ex:"J'ai oublié <b>de</b> fermer la porte."},
+  {v:"parler", c:"___ qqn / ___ qqch", prep:"both", ru:"говорить с / о", ex:"Je parle <b>à</b> Marie <b>de</b> mon voyage.", hard:true},
+  {v:"participer", c:"___ qqch", prep:"a", ru:"участвовать в", ex:"Je participe <b>au</b> concours."},
+  {v:"penser", c:"___ qqch / qqn (вспоминать)", prep:"a", ru:"думать о (вспоминать)", ex:"Je pense <b>à</b> toi.", hard:true},
+  {v:"penser", c:"___ qqch / qqn (мнение)", prep:"de", ru:"иметь мнение о", ex:"Que penses-tu <b>de</b> ce film ?", hard:true},
+  {v:"prendre", c:"qqch ___ qqn", prep:"a", ru:"брать (у кого)", ex:"Il m'a pris mon stylo."},
+  {v:"prêter", c:"qqch ___ qqn", prep:"a", ru:"одалживать (кому)", ex:"Je prête mon vélo <b>à</b> Tom."},
+  {v:"promettre", c:"___ qqn ___ faire qqch", prep:"both", ru:"обещать", ex:"Je te promets <b>de</b> revenir.", hard:true},
+  {v:"proposer", c:"___ qqn ___ faire qqch", prep:"both", ru:"предлагать", ex:"Je te propose <b>de</b> dîner.", hard:true},
+  {v:"rappeler", c:"___ qqn ___ faire qqch", prep:"both", ru:"напоминать (кому)", ex:"Rappelle-lui <b>d'</b>acheter du pain.", hard:true},
+  {v:"recevoir", c:"qqch ___ qqn", prep:"de", ru:"получать (от кого)", ex:"J'ai reçu un cadeau <b>de</b> Paul.", hard:true},
+  {v:"réclamer", c:"___ qqn qqch", prep:"a", ru:"требовать (у кого)", ex:"Il réclame son dû."},
+  {v:"refuser", c:"___ faire qqch", prep:"de", ru:"отказываться", ex:"Il refuse <b>de</b> répondre."},
+  {v:"regretter", c:"___ faire qqch", prep:"de", ru:"сожалеть", ex:"Je regrette <b>d'</b>être parti."},
+  {v:"remercier", c:"qqn ___ faire qqch", prep:"de", ru:"благодарить (за)", ex:"Je te remercie <b>de</b> ton aide.", hard:true},
+  {v:"rendre visite", c:"___ qqn", prep:"a", ru:"навещать ⚠️ только à!", ex:"Je rends visite <b>à</b> ma grand-mère.", hard:true},
+  {v:"répondre", c:"___ qqch / qqn", prep:"a", ru:"отвечать", ex:"Réponds <b>à</b> ma question."},
+  {v:"ressembler", c:"___ qqch / qqn", prep:"a", ru:"быть похожим на", ex:"Tu ressembles <b>à</b> ton père."},
+  {v:"réussir", c:"___ faire qqch", prep:"a", ru:"удаваться, преуспевать", ex:"J'ai réussi <b>à</b> finir."},
+  {v:"rêver", c:"___ qqch / qqn", prep:"de", ru:"мечтать о", ex:"Je rêve <b>de</b> voyager."},
+  {v:"risquer", c:"___ faire qqch", prep:"de", ru:"рисковать", ex:"Tu risques <b>de</b> tomber !"},
+  {v:"s'adresser", c:"___ qqn", prep:"a", ru:"обращаться к", ex:"Adressez-vous <b>à</b> l'accueil."},
+  {v:"s'amuser", c:"___ faire qqch", prep:"a", ru:"забавляться", ex:"Les enfants s'amusent <b>à</b> dessiner."},
+  {v:"s'excuser", c:"___ faire qqch", prep:"de", ru:"извиняться (за)", ex:"Je m'excuse <b>de</b> mon retard."},
+  {v:"s'opposer", c:"___ qqch / qqn", prep:"a", ru:"противиться", ex:"Je m'oppose <b>à</b> cette décision."},
+  {v:"se dépêcher", c:"___ faire qqch", prep:"de", ru:"спешить", ex:"Dépêche-toi <b>de</b> manger."},
+  {v:"se mettre", c:"___ faire qqch", prep:"a", ru:"приниматься / начинать", ex:"Il s'est mis <b>à</b> pleuvoir."},
+  {v:"se moquer", c:"___ qqch / qqn", prep:"de", ru:"насмехаться над", ex:"Ne te moque pas <b>de</b> moi."},
+  {v:"se servir", c:"___ qqch / qqn", prep:"de", ru:"пользоваться", ex:"Je me sers <b>de</b> ce dictionnaire.", hard:true},
+  {v:"se souvenir", c:"___ qqch / qqn", prep:"de", ru:"помнить (о)", ex:"Je me souviens <b>de</b> toi.", hard:true},
+  {v:"servir", c:"___ faire qqch / qqn", prep:"a", ru:"служить для", ex:"Ça sert <b>à</b> couper le pain."},
+  {v:"s'inscrire", c:"___ qqch", prep:"a", ru:"записываться (на)", ex:"Je m'inscris <b>à</b> un cours."},
+  {v:"s'intéresser", c:"___ qqch / qqn", prep:"a", ru:"интересоваться", ex:"Je m'intéresse <b>à</b> l'histoire."},
+  {v:"s'occuper", c:"___ qqch / qqn", prep:"de", ru:"заниматься / заботиться", ex:"Je m'occupe <b>des</b> enfants."},
+  {v:"souhaiter", c:"___ qqn ___ faire qqch", prep:"both", ru:"желать (кому)", ex:"Je te souhaite <b>de</b> réussir.", hard:true},
+  {v:"suggérer", c:"___ qqn ___ faire qqch", prep:"both", ru:"предлагать (кому)", ex:"Je te suggère <b>de</b> partir tôt.", hard:true},
+  {v:"téléphoner", c:"___ qqn", prep:"a", ru:"звонить ⚠️ только à!", ex:"Je téléphone <b>à</b> ma mère.", hard:true},
+  {v:"tenir", c:"___ qqch / qqn", prep:"a", ru:"дорожить / придавать значение", ex:"Je tiens <b>à</b> toi."},
+  {v:"transmettre", c:"qqch ___ qqn", prep:"a", ru:"передавать", ex:"Transmets-lui mes salutations."},
+  {v:"vendre", c:"qqch ___ qqn", prep:"a", ru:"продавать", ex:"Il a vendu sa voiture <b>à</b> son voisin."},
+  {v:"voler", c:"qqch ___ qqn", prep:"a", ru:"красть (у кого)", ex:"On m'a volé mon sac.", hard:true},
+];
+
+let mode = 'prep';
+let filter = 'all';
+let deck = [];
+let idx = 0;
+let correct = 0;
+let wrong = 0;
+let answered = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildDeck() {
+  let filtered = verbs;
+  if (filter === 'a') filtered = verbs.filter(v => v.prep === 'a');
+  else if (filter === 'de') filtered = verbs.filter(v => v.prep === 'de');
+  else if (filter === 'both') filtered = verbs.filter(v => v.prep === 'both');
+  else if (filter === 'hard') filtered = verbs.filter(v => v.hard);
+  deck = shuffle(filtered);
+  idx = 0;
+  correct = 0;
+  wrong = 0;
+  answered = false;
+  document.getElementById('total').textContent = deck.length;
+  document.getElementById('done').classList.add('hidden');
+  document.getElementById('prep-mode').classList.toggle('hidden', mode !== 'prep');
+  document.getElementById('trans-mode').classList.toggle('hidden', mode !== 'translation');
+  showCard();
+}
+
+function updateStats() {
+  document.getElementById('current').textContent = Math.min(idx + 1, deck.length);
+  document.getElementById('correct').textContent = correct;
+  document.getElementById('wrong').textContent = wrong;
+  const total = correct + wrong;
+  const pct = deck.length === 0 ? 0 : (total / deck.length) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+}
+
+function showCard() {
+  if (idx >= deck.length) {
+    document.getElementById('prep-mode').classList.add('hidden');
+    document.getElementById('trans-mode').classList.add('hidden');
+    document.getElementById('done').classList.remove('hidden');
+    const total = correct + wrong;
+    document.getElementById('final-score').innerHTML =
+      `Правильно: <span class="stat-correct">${correct}</span> из ${total}` +
+      (total > 0 ? `<br>(${Math.round(correct / total * 100)}%)` : '');
+    updateStats();
+    return;
+  }
+  const card = deck[idx];
+  answered = false;
+  if (mode === 'prep') {
+    document.getElementById('prep-meaning').textContent = card.ru;
+    document.getElementById('prep-verb').textContent = card.v;
+    const construct = card.c.replace(/___/g, '<span class="card-blank">___</span>');
+    document.getElementById('prep-construction').innerHTML = construct;
+    document.getElementById('prep-example').classList.add('hidden');
+    document.querySelectorAll('#prep-mode .ans-btn').forEach(b => {
+      b.classList.remove('correct', 'wrong', 'show-correct', 'disabled');
+    });
+    document.getElementById('prep-skip').classList.remove('hidden');
+    document.getElementById('prep-next').classList.add('hidden');
+  } else {
+    document.getElementById('flip-inner').classList.remove('flipped');
+    document.getElementById('trans-verb').textContent = card.v;
+    document.getElementById('trans-construction').textContent = card.c;
+    document.getElementById('trans-meaning').textContent = card.ru;
+    document.getElementById('trans-example').innerHTML = card.ex;
+  }
+  updateStats();
+}
+
+function goNext() {
+  idx++;
+  showCard();
+}
+
+// Answer buttons — no auto-advance, swap skip→next
+document.querySelectorAll('#prep-mode .ans-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (answered) return;
+    answered = true;
+    const card = deck[idx];
+    const userAns = btn.dataset.answer;
+    document.querySelectorAll('#prep-mode .ans-btn').forEach(b => b.classList.add('disabled'));
+    if (userAns === card.prep) {
+      btn.classList.add('correct');
+      correct++;
+    } else {
+      btn.classList.add('wrong');
+      wrong++;
+      document.querySelector(`#prep-mode .ans-btn[data-answer="${card.prep}"]`).classList.add('show-correct');
+    }
+    const ex = document.getElementById('prep-example');
+    ex.innerHTML = card.ex;
+    ex.classList.remove('hidden');
+    // Swap skip → next
+    document.getElementById('prep-skip').classList.add('hidden');
+    document.getElementById('prep-next').classList.remove('hidden');
+    updateStats();
+  });
+});
+
+// Skip = pass without counting
+document.getElementById('prep-skip').addEventListener('click', goNext);
+// Next = advance after answering
+document.getElementById('prep-next').addEventListener('click', goNext);
+
+// Translation flip mode
+document.getElementById('flip-card').addEventListener('click', () => {
+  document.getElementById('flip-inner').classList.toggle('flipped');
+});
+document.getElementById('trans-correct').addEventListener('click', () => { correct++; goNext(); });
+document.getElementById('trans-wrong').addEventListener('click', () => { wrong++; goNext(); });
+
+// Mode switch
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode;
+    buildDeck();
+  });
+});
+
+// Filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filter = btn.dataset.filter;
+    buildDeck();
+  });
+});
+
+document.getElementById('restart').addEventListener('click', buildDeck);
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (mode === 'prep') {
+    if (!answered) {
+      if (e.key === '1' || e.key === 'a') document.querySelector('#prep-mode .ans-btn[data-answer="a"]').click();
+      else if (e.key === '2' || e.key === 'd') document.querySelector('#prep-mode .ans-btn[data-answer="de"]').click();
+      else if (e.key === '3' || e.key === 'b') document.querySelector('#prep-mode .ans-btn[data-answer="both"]').click();
+    } else if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNext();
+    }
+  } else {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('flip-card').click();
+    } else if (e.key === 'ArrowRight' || e.key === 'y') {
+      document.getElementById('trans-correct').click();
+    } else if (e.key === 'ArrowLeft' || e.key === 'n') {
+      document.getElementById('trans-wrong').click();
+    }
+  }
+});
+
+buildDeck();
+</script>
+
+</body>
+</html>
