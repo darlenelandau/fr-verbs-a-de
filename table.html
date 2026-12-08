@@ -86,6 +86,31 @@
     border-bottom: 2px solid #b03a2e;
   }
   .hidden { display: none; }
+  .pr { font-size: 14px; color: #3a3a3a; }
+  .pr b { color: #7a3fa0; }
+  tr[data-tonic="1"] td { background: #fbf3ff; }
+  tr[data-tonic="1"]:hover td { background: #f5e8fc; }
+  .tonic-mark { font-size: 13px; }
+  .rules {
+    background: #fff;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    border-left: 4px solid #7a3fa0;
+  }
+  .rules h2 { margin: 0 0 10px; font-size: 17px; color: #7a3fa0; }
+  .rules table { box-shadow: none; font-size: 14px; }
+  .rules td, .rules th { padding: 7px 10px; border: 1px solid #ece6d5; }
+  .rules thead { background: #7a3fa0; }
+  .rules .ex { color: #555; font-style: italic; }
+  .rules .warn td { background: #fbf3ff; }
+  .rules p { margin: 10px 0 0; }
+  @media (max-width: 700px) {
+    #verbs thead { display: none; }
+    #verbs tr:not(.section) td { display: block; border-bottom: none; padding: 4px 14px; }
+    #verbs tr:not(.section) { display: block; border-bottom: 1px solid #ece6d5; padding: 8px 0; }
+  }
   .legend {
     background: #fff;
     padding: 14px 18px;
@@ -116,6 +141,24 @@
     <strong>Как пользоваться:</strong> используй поиск, чтобы найти глагол. Фильтры сверху показывают только глаголы с предлогом <span class="prep prep-a">à</span>, <span class="prep prep-de">de</span>, или <strong>оба предлога</strong> (например, <em>demander <b>à</b> qqn <b>de</b> faire qqch</em>).
   </div>
 
+  <div class="rules">
+    <h2>Как заменить дополнение местоимением</h2>
+    <table>
+      <thead><tr><th>Что стоит после глагола</th><th>Местоимение</th><th>Пример</th></tr></thead>
+      <tbody>
+        <tr><td><b>Без предлога</b> + существительное с <b>le/la/les</b>, указательным (ce, cette) или притяжательным (mon, ta…) словом</td><td><b>le, la, les</b> перед глаголом</td><td class="ex">J'achète <u>le</u> pain → Je <b>l'</b>achète.</td></tr>
+        <tr><td><b>Без предлога</b> + <b>un, une, des, du, de la</b> или число</td><td><b>en</b> (+ число в конце)</td><td class="ex">J'achète du pain → J'<b>en</b> achète. / deux pains → J'<b>en</b> achète deux.</td></tr>
+        <tr><td><b>à + человек</b> (обычный случай)</td><td><b>lui, leur</b> перед глаголом</td><td class="ex">Je téléphone à Marie → Je <b>lui</b> téléphone.</td></tr>
+        <tr class="warn"><td>⚠️ <b>à + человек</b> с особыми глаголами: penser, songer, rêver, tenir, avoir affaire, renoncer, faire attention, être à qqn и <b>все возвратные глаголы с à</b> (s'intéresser, s'adresser, s'habituer, s'attacher, s'opposer)</td><td><b>à moi, à toi, à lui, à elle, à nous, à vous, à eux, à elles</b> после глагола</td><td class="ex">Je pense à Pierre → Je pense <b>à lui</b>.<br>Je m'intéresse à mes élèves → Je m'intéresse <b>à eux</b>.</td></tr>
+        <tr><td><b>à + вещь, место, идея</b></td><td><b>y</b></td><td class="ex">Je pense à mon examen → J'<b>y</b> pense.</td></tr>
+        <tr><td><b>de + вещь</b></td><td><b>en</b></td><td class="ex">Je parle de mon voyage → J'<b>en</b> parle.</td></tr>
+        <tr><td><b>de + человек</b></td><td><b>de lui, d'elle, d'eux, d'elles</b> после глагола</td><td class="ex">J'ai peur de mon chef → J'ai peur <b>de lui</b>.</td></tr>
+      </tbody>
+    </table>
+    <p><b>Порядок двух местоимений:</b> me/te/se/nous/vous → le/la/les → lui/leur → y → en. <span class="ex">Je <b>le lui</b> donne. Je <b>lui en</b> offre. Il m'<b>y</b> oblige.</span></p>
+    <p><b>Согласование:</b> если le/la/les стоит перед avoir в passé composé, причастие согласуется. <span class="ex">Il a vendu sa voiture → Il <b>l'</b>a vendu<b>e</b>.</span></p>
+  </div>
+
   <div class="controls">
     <input type="text" id="search" placeholder="🔍 Поиск глагола или перевода (например: accepter, бояться, peur)..." autofocus>
     <div class="filters">
@@ -123,6 +166,7 @@
       <button class="filter-btn" data-filter="a">с à</button>
       <button class="filter-btn" data-filter="de">с de</button>
       <button class="filter-btn" data-filter="both">оба предлога</button>
+      <button class="filter-btn" data-filter="tonic">⚠️ à + lui (особые)</button>
       <span class="count" id="count"></span>
     </div>
   </div>
@@ -130,126 +174,134 @@
   <table id="verbs">
   <thead>
   <tr>
-    <th style="width:25%">Глагол + конструкция</th>
-    <th style="width:25%">Перевод</th>
-    <th style="width:50%">Пример</th>
+    <th style="width:22%">Глагол + конструкция</th>
+    <th style="width:18%">Перевод</th>
+    <th style="width:30%">Пример</th>
+    <th style="width:30%">Замена местоимением</th>
   </tr>
   </thead>
   <tbody>
 
-  <tr class="section"><td colspan="3" class="letter-section">A</td></tr>
-  <tr data-prep="de"><td><span class="verb">accepter</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">соглашаться (сделать)</td><td>J'accepte <b>de</b> faire un gâteau.</td></tr>
-  <tr data-prep="a"><td><span class="verb">acheter</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">покупать (у/для кого)</td><td>J'achète des fleurs <b>à</b> ma mère.</td></tr>
-  <tr data-prep="a"><td><span class="verb">aider</span> qqn <span class="prep prep-a">à</span> faire qqch</td><td class="ru">помогать (кому делать)</td><td>J'aide Marius <b>à</b> construire sa maison.</td></tr>
-  <tr data-prep="a"><td><span class="verb">apporter</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">приносить (что кому)</td><td>J'apporte un cadeau <b>à</b> Marie.</td></tr>
-  <tr data-prep="a"><td><span class="verb">apprendre</span> <span class="prep prep-a">à</span> faire / <span class="prep prep-a">à</span> qqn <span class="prep prep-a">à</span> faire</td><td class="ru">учиться / учить (кого делать)</td><td>J'apprends <b>à</b> nager. / J'apprends <b>à</b> mon fils <b>à</b> nager.</td></tr>
-  <tr data-prep="de"><td><span class="verb">arrêter</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">прекращать</td><td>Il a arrêté <b>de</b> fumer.</td></tr>
-  <tr data-prep="a"><td><span class="verb">arriver</span> <span class="prep prep-a">à</span> faire qqch</td><td class="ru">суметь / удаваться</td><td>Je n'arrive pas <b>à</b> dormir.</td></tr>
-  <tr data-prep="a"><td><span class="verb">assister</span> <span class="prep prep-a">à</span> qqch</td><td class="ru">присутствовать на</td><td>Nous assistons <b>à</b> la conférence.</td></tr>
-  <tr data-prep="de"><td><span class="verb">avoir besoin</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">нуждаться в</td><td>J'ai besoin <b>de</b> repos.</td></tr>
-  <tr data-prep="de"><td><span class="verb">avoir envie</span> <span class="prep prep-de">de</span> qqch</td><td class="ru">хотеть, желать</td><td>J'ai envie <b>d'</b>un café.</td></tr>
-  <tr data-prep="de"><td><span class="verb">avoir peur</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">бояться</td><td>Elle a peur <b>des</b> chiens.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">A</td></tr>
+  <tr data-prep="de"><td><span class="verb">accepter</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">соглашаться (сделать)</td><td>J'accepte <b>de</b> faire un gâteau.</td><td class="pr">J'accepte. / Je <b>l'</b>accepte.</td></tr>
+  <tr data-prep="a"><td><span class="verb">acheter</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">покупать (у/для кого)</td><td>J'achète des fleurs <b>à</b> ma mère.</td><td class="pr">Je <b>lui</b> achète des fleurs. / Je <b>lui en</b> achète.</td></tr>
+  <tr data-prep="a"><td><span class="verb">aider</span> qqn <span class="prep prep-a">à</span> faire qqch</td><td class="ru">помогать (кому делать)</td><td>J'aide Marius <b>à</b> construire sa maison.</td><td class="pr">Je <b>l'</b>aide à construire. / Je <b>l'y</b> aide.</td></tr>
+  <tr data-prep="a"><td><span class="verb">apporter</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">приносить (что кому)</td><td>J'apporte un cadeau <b>à</b> Marie.</td><td class="pr">Je <b>lui</b> apporte un cadeau. / Je <b>le lui</b> apporte.</td></tr>
+  <tr data-prep="a"><td><span class="verb">apprendre</span> <span class="prep prep-a">à</span> faire / <span class="prep prep-a">à</span> qqn <span class="prep prep-a">à</span> faire</td><td class="ru">учиться / учить (кого делать)</td><td>J'apprends <b>à</b> nager. / J'apprends <b>à</b> mon fils <b>à</b> nager.</td><td class="pr">J'apprends <b>à mon fils</b> → Je <b>lui</b> apprends à nager.</td></tr>
+  <tr data-prep="de"><td><span class="verb">arrêter</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">прекращать</td><td>Il a arrêté <b>de</b> fumer.</td><td class="pr">Il a arrêté. / Il <b>l'</b>a arrêté.</td></tr>
+  <tr data-prep="a"><td><span class="verb">arriver</span> <span class="prep prep-a">à</span> faire qqch</td><td class="ru">суметь / удаваться</td><td>Je n'arrive pas <b>à</b> dormir.</td><td class="pr">Je n'<b>y</b> arrive pas.</td></tr>
+  <tr data-prep="a"><td><span class="verb">assister</span> <span class="prep prep-a">à</span> qqch</td><td class="ru">присутствовать на</td><td>Nous assistons <b>à</b> la conférence.</td><td class="pr">Nous <b>y</b> assistons.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">avoir affaire</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">иметь дело с</td><td>Tu auras affaire <b>à</b> mon avocat.</td><td class="pr">Tu auras affaire <b>à lui</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">avoir besoin</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">нуждаться в</td><td>J'ai besoin <b>de</b> repos.</td><td class="pr">J'<b>en</b> ai besoin. / J'ai besoin <b>de lui</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">avoir envie</span> <span class="prep prep-de">de</span> qqch</td><td class="ru">хотеть, желать</td><td>J'ai envie <b>d'</b>un café.</td><td class="pr">J'<b>en</b> ai envie.</td></tr>
+  <tr data-prep="de"><td><span class="verb">avoir peur</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">бояться</td><td>Elle a peur <b>des</b> chiens.</td><td class="pr">Elle <b>en</b> a peur. / Elle a peur <b>de lui</b>.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">C</td></tr>
-  <tr data-prep="de"><td><span class="verb">choisir</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">выбирать (делать)</td><td>J'ai choisi <b>de</b> partir.</td></tr>
-  <tr data-prep="both"><td><span class="verb">commander</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">приказывать / заказывать</td><td>Il commande <b>à</b> ses soldats <b>de</b> partir.</td></tr>
-  <tr data-prep="a"><td><span class="verb">commencer</span> <span class="prep prep-a">à</span> faire qqch</td><td class="ru">начинать (делать)</td><td>Il commence <b>à</b> pleuvoir.</td></tr>
-  <tr data-prep="both"><td><span class="verb">conseiller</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">советовать (кому делать)</td><td>Je te conseille <b>de</b> te reposer.</td></tr>
-  <tr data-prep="both"><td><span class="verb">continuer</span> <span class="prep prep-a">à</span> / <span class="prep prep-de">de</span> faire qqch</td><td class="ru">продолжать (оба варианта)</td><td>Il continue <b>à</b>/<b>de</b> travailler.</td></tr>
-  <tr data-prep="a"><td><span class="verb">croire</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">верить в</td><td>Je crois <b>à</b> la chance.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">C</td></tr>
+  <tr data-prep="de"><td><span class="verb">choisir</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">выбирать (делать)</td><td>J'ai choisi <b>de</b> partir.</td><td class="pr">Je <b>l'</b>ai choisi.</td></tr>
+  <tr data-prep="both"><td><span class="verb">commander</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">приказывать / заказывать</td><td>Il commande <b>à</b> ses soldats <b>de</b> partir.</td><td class="pr">Il <b>leur</b> commande de partir.</td></tr>
+  <tr data-prep="a"><td><span class="verb">commencer</span> <span class="prep prep-a">à</span> faire qqch</td><td class="ru">начинать (делать)</td><td>Il commence <b>à</b> pleuvoir.</td><td class="pr">Il commence. <i>(à + инфинитив обычно опускают)</i></td></tr>
+  <tr data-prep="both"><td><span class="verb">conseiller</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">советовать (кому делать)</td><td>Je te conseille <b>de</b> te reposer.</td><td class="pr">Je <b>lui</b> conseille de se reposer. / Je te <b>le</b> conseille.</td></tr>
+  <tr data-prep="both"><td><span class="verb">continuer</span> <span class="prep prep-a">à</span> / <span class="prep prep-de">de</span> faire qqch</td><td class="ru">продолжать (оба варианта)</td><td>Il continue <b>à</b>/<b>de</b> travailler.</td><td class="pr">Il continue.</td></tr>
+  <tr data-prep="a"><td><span class="verb">croire</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">верить в</td><td>Je crois <b>à</b> la chance.</td><td class="pr">J'<b>y</b> crois. / Je crois <b>en lui</b>.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">D</td></tr>
-  <tr data-prep="de"><td><span class="verb">décider</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">решать (что-то сделать)</td><td>J'ai décidé <b>de</b> changer de travail.</td></tr>
-  <tr data-prep="a"><td><span class="verb">déclarer</span> <span class="prep prep-a">à</span> qqn qqch</td><td class="ru">заявлять (кому)</td><td>Il a déclaré <b>à</b> la presse son retrait.</td></tr>
-  <tr data-prep="both"><td><span class="verb">déconseiller</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">отсоветовать (кому делать)</td><td>Je te déconseille <b>de</b> sortir ce soir.</td></tr>
-  <tr data-prep="both"><td><span class="verb">demander</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">просить (кого сделать)</td><td>Je demande <b>à</b> Paul <b>de</b> m'aider.</td></tr>
-  <tr data-prep="both"><td><span class="verb">dire</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">говорить / велеть</td><td>Je lui dis <b>de</b> venir.</td></tr>
-  <tr data-prep="de"><td><span class="verb">discuter</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">обсуждать</td><td>Nous discutons <b>du</b> projet.</td></tr>
-  <tr data-prep="a"><td><span class="verb">donner</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">давать (что кому)</td><td>Je donne ce livre <b>à</b> ma sœur.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">D</td></tr>
+  <tr data-prep="de"><td><span class="verb">décider</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">решать (что-то сделать)</td><td>J'ai décidé <b>de</b> changer de travail.</td><td class="pr">Je <b>l'</b>ai décidé.</td></tr>
+  <tr data-prep="a"><td><span class="verb">déclarer</span> <span class="prep prep-a">à</span> qqn qqch</td><td class="ru">заявлять (кому)</td><td>Il a déclaré <b>à</b> la presse son retrait.</td><td class="pr">Il <b>le lui</b> a déclaré.</td></tr>
+  <tr data-prep="both"><td><span class="verb">déconseiller</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">отсоветовать (кому делать)</td><td>Je te déconseille <b>de</b> sortir ce soir.</td><td class="pr">Je te <b>le</b> déconseille.</td></tr>
+  <tr data-prep="both"><td><span class="verb">demander</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">просить (кого сделать)</td><td>Je demande <b>à</b> Paul <b>de</b> m'aider.</td><td class="pr">Je <b>lui</b> demande de m'aider. / Je <b>le lui</b> demande.</td></tr>
+  <tr data-prep="both"><td><span class="verb">dire</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">говорить / велеть</td><td>Je lui dis <b>de</b> venir.</td><td class="pr">Je <b>lui</b> dis de venir. / Je <b>le lui</b> dis.</td></tr>
+  <tr data-prep="de"><td><span class="verb">discuter</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">обсуждать</td><td>Nous discutons <b>du</b> projet.</td><td class="pr">Nous <b>en</b> discutons. / Nous discutons <b>de lui</b>.</td></tr>
+  <tr data-prep="a"><td><span class="verb">donner</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">давать (что кому)</td><td>Je donne ce livre <b>à</b> ma sœur.</td><td class="pr">Je <b>lui</b> donne ce livre. / Je <b>le lui</b> donne.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">E</td></tr>
-  <tr data-prep="a"><td><span class="verb">échouer</span> <span class="prep prep-a">à</span> qqch</td><td class="ru">провалиться, не справиться</td><td>Il a échoué <b>à</b> l'examen.</td></tr>
-  <tr data-prep="a"><td><span class="verb">écrire</span> <span class="prep prep-a">à</span> qqn (qqch)</td><td class="ru">писать (кому)</td><td>J'écris une lettre <b>à</b> ma grand-mère.</td></tr>
-  <tr data-prep="a"><td><span class="verb">emporter</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">забирать (что у кого)</td><td>Il a emporté tous mes livres.</td></tr>
-  <tr data-prep="a"><td><span class="verb">emprunter</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">занимать, брать в долг (у)</td><td>J'emprunte 10 € <b>à</b> mon ami.</td></tr>
-  <tr data-prep="a"><td><span class="verb">encourager</span> qqn <span class="prep prep-a">à</span> faire qqch</td><td class="ru">поощрять / подбадривать</td><td>Elle m'encourage <b>à</b> continuer.</td></tr>
-  <tr data-prep="de"><td><span class="verb">envisager</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">планировать, намереваться</td><td>J'envisage <b>de</b> déménager.</td></tr>
-  <tr data-prep="a"><td><span class="verb">envoyer</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">отправлять (что кому)</td><td>J'envoie un message <b>à</b> Léa.</td></tr>
-  <tr data-prep="de"><td><span class="verb">essayer</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">пытаться, пробовать</td><td>J'essaie <b>de</b> comprendre.</td></tr>
-  <tr data-prep="de"><td><span class="verb">éviter</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">избегать (делать)</td><td>Évite <b>de</b> manger trop sucré.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">E</td></tr>
+  <tr data-prep="a"><td><span class="verb">échouer</span> <span class="prep prep-a">à</span> qqch</td><td class="ru">провалиться, не справиться</td><td>Il a échoué <b>à</b> l'examen.</td><td class="pr">Il <b>y</b> a échoué.</td></tr>
+  <tr data-prep="a"><td><span class="verb">écrire</span> <span class="prep prep-a">à</span> qqn (qqch)</td><td class="ru">писать (кому)</td><td>J'écris une lettre <b>à</b> ma grand-mère.</td><td class="pr">Je <b>lui</b> écris une lettre. / Je <b>la lui</b> écris.</td></tr>
+  <tr data-prep="a"><td><span class="verb">emporter</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">забирать (что у кого)</td><td>Il a emporté tous mes livres.</td><td class="pr">Il <b>les</b> a tous emportés.</td></tr>
+  <tr data-prep="a"><td><span class="verb">emprunter</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">занимать, брать в долг (у)</td><td>J'emprunte 10 € <b>à</b> mon ami.</td><td class="pr">Je <b>lui</b> emprunte 10 €. / Je <b>lui en</b> emprunte 10.</td></tr>
+  <tr data-prep="a"><td><span class="verb">encourager</span> qqn <span class="prep prep-a">à</span> faire qqch</td><td class="ru">поощрять / подбадривать</td><td>Elle m'encourage <b>à</b> continuer.</td><td class="pr">Elle m'<b>y</b> encourage.</td></tr>
+  <tr data-prep="de"><td><span class="verb">envisager</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">планировать, намереваться</td><td>J'envisage <b>de</b> déménager.</td><td class="pr">Je <b>l'</b>envisage.</td></tr>
+  <tr data-prep="a"><td><span class="verb">envoyer</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">отправлять (что кому)</td><td>J'envoie un message <b>à</b> Léa.</td><td class="pr">Je <b>lui</b> envoie un message. / Je <b>le lui</b> envoie.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">être</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">принадлежать (кому)</td><td>Ce livre est <b>à</b> Marie.</td><td class="pr">Il est <b>à elle</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">essayer</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">пытаться, пробовать</td><td>J'essaie <b>de</b> comprendre.</td><td class="pr">J'essaie.</td></tr>
+  <tr data-prep="de"><td><span class="verb">éviter</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">избегать (делать)</td><td>Évite <b>de</b> manger trop sucré.</td><td class="pr">Évite-<b>le</b>.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">F</td></tr>
-  <tr data-prep="a"><td><span class="verb">faire attention</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">обращать внимание / быть осторожным</td><td>Fais attention <b>à</b> la voiture !</td></tr>
-  <tr data-prep="a"><td><span class="verb">faire confiance</span> <span class="prep prep-a">à</span> qqn / qqch</td><td class="ru">доверять</td><td>Je fais confiance <b>à</b> mes amis.</td></tr>
-  <tr data-prep="de"><td><span class="verb">féliciter</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">поздравлять (кого с чем)</td><td>Je te félicite <b>de</b> ta réussite.</td></tr>
-  <tr data-prep="de"><td><span class="verb">finir</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">заканчивать (делать)</td><td>J'ai fini <b>de</b> manger.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">F</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">faire attention</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">обращать внимание / быть осторожным</td><td>Fais attention <b>à</b> la voiture !</td><td class="pr">Fais-<b>y</b> attention ! / Fais attention <b>à lui</b> !</td></tr>
+  <tr data-prep="a"><td><span class="verb">faire confiance</span> <span class="prep prep-a">à</span> qqn / qqch</td><td class="ru">доверять</td><td>Je fais confiance <b>à</b> mes amis.</td><td class="pr">Je <b>leur</b> fais confiance.</td></tr>
+  <tr data-prep="de"><td><span class="verb">féliciter</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">поздравлять (кого с чем)</td><td>Je te félicite <b>de</b> ta réussite.</td><td class="pr">Je t'<b>en</b> félicite.</td></tr>
+  <tr data-prep="de"><td><span class="verb">finir</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">заканчивать (делать)</td><td>J'ai fini <b>de</b> manger.</td><td class="pr">J'ai fini.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">I</td></tr>
-  <tr data-prep="both"><td><span class="verb">interdire</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">запрещать (кому делать)</td><td>On interdit <b>aux</b> enfants <b>de</b> jouer ici.</td></tr>
-  <tr data-prep="a"><td><span class="verb">inviter</span> qqn <span class="prep prep-a">à</span> faire qqch</td><td class="ru">приглашать (кого делать)</td><td>Je t'invite <b>à</b> dîner.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">I</td></tr>
+  <tr data-prep="both"><td><span class="verb">interdire</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">запрещать (кому делать)</td><td>On interdit <b>aux</b> enfants <b>de</b> jouer ici.</td><td class="pr">On <b>leur</b> interdit de jouer ici. / On <b>le leur</b> interdit.</td></tr>
+  <tr data-prep="a"><td><span class="verb">inviter</span> qqn <span class="prep prep-a">à</span> faire qqch</td><td class="ru">приглашать (кого делать)</td><td>Je t'invite <b>à</b> dîner.</td><td class="pr">Je t'<b>y</b> invite.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">J</td></tr>
-  <tr data-prep="a"><td><span class="verb">jouer</span> <span class="prep prep-a">à</span> qqch</td><td class="ru">играть (в игру / спорт)</td><td>Je joue <b>au</b> tennis.</td></tr>
-  <tr data-prep="de"><td><span class="verb">jouer</span> <span class="prep prep-de">de</span> qqch</td><td class="ru">играть (на инструменте)</td><td>Je joue <b>du</b> piano.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">J</td></tr>
+  <tr data-prep="a"><td><span class="verb">jouer</span> <span class="prep prep-a">à</span> qqch</td><td class="ru">играть (в игру / спорт)</td><td>Je joue <b>au</b> tennis.</td><td class="pr">J'<b>y</b> joue.</td></tr>
+  <tr data-prep="de"><td><span class="verb">jouer</span> <span class="prep prep-de">de</span> qqch</td><td class="ru">играть (на инструменте)</td><td>Je joue <b>du</b> piano.</td><td class="pr">J'<b>en</b> joue.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">M</td></tr>
-  <tr data-prep="a"><td><span class="verb">manquer</span> <span class="prep prep-a">à</span> qqn</td><td class="ru">не хватать (кого-то скучают по)</td><td>Tu me manques. (Я по тебе скучаю.)</td></tr>
-  <tr data-prep="de"><td><span class="verb">manquer</span> <span class="prep prep-de">de</span> qqch</td><td class="ru">не хватать (чего-то)</td><td>Je manque <b>de</b> temps.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">M</td></tr>
+  <tr data-prep="a"><td><span class="verb">manquer</span> <span class="prep prep-a">à</span> qqn</td><td class="ru">не хватать (кого-то скучают по)</td><td>Tu me manques. (Я по тебе скучаю.)</td><td class="pr">Tu <b>lui</b> manques.</td></tr>
+  <tr data-prep="de"><td><span class="verb">manquer</span> <span class="prep prep-de">de</span> qqch</td><td class="ru">не хватать (чего-то)</td><td>Je manque <b>de</b> temps.</td><td class="pr">J'<b>en</b> manque.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">O</td></tr>
-  <tr data-prep="a"><td><span class="verb">obliger</span> qqn <span class="prep prep-a">à</span> faire qqch</td><td class="ru">обязывать, заставлять</td><td>Il m'oblige <b>à</b> travailler le week-end.</td></tr>
-  <tr data-prep="a"><td><span class="verb">offrir</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">дарить (что кому)</td><td>J'offre des fleurs <b>à</b> ma mère.</td></tr>
-  <tr data-prep="de"><td><span class="verb">oublier</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">забывать (сделать)</td><td>J'ai oublié <b>de</b> fermer la porte.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">O</td></tr>
+  <tr data-prep="a"><td><span class="verb">obliger</span> qqn <span class="prep prep-a">à</span> faire qqch</td><td class="ru">обязывать, заставлять</td><td>Il m'oblige <b>à</b> travailler le week-end.</td><td class="pr">Il m'<b>y</b> oblige.</td></tr>
+  <tr data-prep="a"><td><span class="verb">offrir</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">дарить (что кому)</td><td>J'offre des fleurs <b>à</b> ma mère.</td><td class="pr">Je <b>lui</b> offre des fleurs. / Je <b>lui en</b> offre.</td></tr>
+  <tr data-prep="de"><td><span class="verb">oublier</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">забывать (сделать)</td><td>J'ai oublié <b>de</b> fermer la porte.</td><td class="pr">Je <b>l'</b>ai oublié.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">P</td></tr>
-  <tr data-prep="both"><td><span class="verb">parler</span> <span class="prep prep-a">à</span> qqn / <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">говорить с / о</td><td>Je parle <b>à</b> Marie <b>de</b> mon voyage.</td></tr>
-  <tr data-prep="a"><td><span class="verb">participer</span> <span class="prep prep-a">à</span> qqch</td><td class="ru">участвовать в</td><td>Je participe <b>au</b> concours.</td></tr>
-  <tr data-prep="a"><td><span class="verb">penser</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">думать о (вспоминать)</td><td>Je pense <b>à</b> toi.</td></tr>
-  <tr data-prep="de"><td><span class="verb">penser</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">иметь мнение о</td><td>Que penses-tu <b>de</b> ce film ?</td></tr>
-  <tr data-prep="a"><td><span class="verb">prendre</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">брать (что у кого)</td><td>Il m'a pris mon stylo.</td></tr>
-  <tr data-prep="a"><td><span class="verb">prêter</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">одалживать (что кому)</td><td>Je prête mon vélo <b>à</b> Tom.</td></tr>
-  <tr data-prep="both"><td><span class="verb">promettre</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">обещать (кому что)</td><td>Je te promets <b>de</b> revenir.</td></tr>
-  <tr data-prep="both"><td><span class="verb">proposer</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">предлагать (кому сделать)</td><td>Je te propose <b>de</b> dîner ensemble.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">P</td></tr>
+  <tr data-prep="both"><td><span class="verb">parler</span> <span class="prep prep-a">à</span> qqn / <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">говорить с / о</td><td>Je parle <b>à</b> Marie <b>de</b> mon voyage.</td><td class="pr">Je <b>lui</b> parle. / J'<b>en</b> parle. / Je <b>lui en</b> parle. / Je parle <b>d'elle</b>.</td></tr>
+  <tr data-prep="a"><td><span class="verb">participer</span> <span class="prep prep-a">à</span> qqch</td><td class="ru">участвовать в</td><td>Je participe <b>au</b> concours.</td><td class="pr">J'<b>y</b> participe.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">penser</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">думать о (вспоминать)</td><td>Je pense <b>à</b> toi.</td><td class="pr">J'<b>y</b> pense. / Je pense <b>à toi</b>, <b>à lui</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">penser</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">иметь мнение о</td><td>Que penses-tu <b>de</b> ce film ?</td><td class="pr">Qu'<b>en</b> penses-tu ? / Que penses-tu <b>de lui</b> ?</td></tr>
+  <tr data-prep="a"><td><span class="verb">prendre</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">брать (что у кого)</td><td>Il m'a pris mon stylo.</td><td class="pr">Il me <b>l'</b>a pris.</td></tr>
+  <tr data-prep="a"><td><span class="verb">prêter</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">одалживать (что кому)</td><td>Je prête mon vélo <b>à</b> Tom.</td><td class="pr">Je <b>lui</b> prête mon vélo. / Je <b>le lui</b> prête.</td></tr>
+  <tr data-prep="both"><td><span class="verb">promettre</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">обещать (кому что)</td><td>Je te promets <b>de</b> revenir.</td><td class="pr">Je te <b>le</b> promets.</td></tr>
+  <tr data-prep="both"><td><span class="verb">proposer</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">предлагать (кому сделать)</td><td>Je te propose <b>de</b> dîner ensemble.</td><td class="pr">Je te <b>le</b> propose.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">R</td></tr>
-  <tr data-prep="both"><td><span class="verb">rappeler</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">напоминать (кому)</td><td>Rappelle-lui <b>d'</b>acheter du pain.</td></tr>
-  <tr data-prep="de"><td><span class="verb">recevoir</span> qqch <span class="prep prep-de">de</span> qqn</td><td class="ru">получать (от кого)</td><td>J'ai reçu un cadeau <b>de</b> Paul.</td></tr>
-  <tr data-prep="a"><td><span class="verb">réclamer</span> <span class="prep prep-a">à</span> qqn qqch</td><td class="ru">требовать (у кого)</td><td>Il réclame son dû.</td></tr>
-  <tr data-prep="both"><td><span class="verb">refuser</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">отказывать(ся)</td><td>Il refuse <b>de</b> répondre.</td></tr>
-  <tr data-prep="de"><td><span class="verb">regretter</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">сожалеть</td><td>Je regrette <b>d'</b>être parti.</td></tr>
-  <tr data-prep="de"><td><span class="verb">remercier</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">благодарить (за)</td><td>Je te remercie <b>de</b> ton aide.</td></tr>
-  <tr data-prep="a"><td><span class="verb">rendre visite</span> <span class="prep prep-a">à</span> qqn</td><td class="ru">навещать (кого) ⚠️ только à!</td><td>Je rends visite <b>à</b> ma grand-mère.</td></tr>
-  <tr data-prep="a"><td><span class="verb">répondre</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">отвечать</td><td>Réponds <b>à</b> ma question.</td></tr>
-  <tr data-prep="a"><td><span class="verb">ressembler</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">быть похожим на</td><td>Tu ressembles <b>à</b> ton père.</td></tr>
-  <tr data-prep="a"><td><span class="verb">réussir</span> <span class="prep prep-a">à</span> faire qqch</td><td class="ru">удаваться, преуспевать</td><td>J'ai réussi <b>à</b> finir.</td></tr>
-  <tr data-prep="de"><td><span class="verb">rêver</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">мечтать о / видеть во сне</td><td>Je rêve <b>de</b> voyager.</td></tr>
-  <tr data-prep="de"><td><span class="verb">risquer</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">рисковать (сделать)</td><td>Tu risques <b>de</b> tomber !</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">R</td></tr>
+  <tr data-prep="both"><td><span class="verb">rappeler</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">напоминать (кому)</td><td>Rappelle-lui <b>d'</b>acheter du pain.</td><td class="pr">Rappelle-<b>le-lui</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">recevoir</span> qqch <span class="prep prep-de">de</span> qqn</td><td class="ru">получать (от кого)</td><td>J'ai reçu un cadeau <b>de</b> Paul.</td><td class="pr">J'<b>en</b> ai reçu un. / J'ai reçu un cadeau <b>de lui</b>.</td></tr>
+  <tr data-prep="a"><td><span class="verb">réclamer</span> <span class="prep prep-a">à</span> qqn qqch</td><td class="ru">требовать (у кого)</td><td>Il réclame son dû.</td><td class="pr">Il <b>le</b> réclame. / Il <b>le lui</b> réclame.</td></tr>
+  <tr data-prep="both"><td><span class="verb">refuser</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">отказывать(ся)</td><td>Il refuse <b>de</b> répondre.</td><td class="pr">Il refuse. / Il <b>le lui</b> refuse.</td></tr>
+  <tr data-prep="de"><td><span class="verb">regretter</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">сожалеть</td><td>Je regrette <b>d'</b>être parti.</td><td class="pr">Je <b>le</b> regrette.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">renoncer</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">отказываться от</td><td>J'ai renoncé <b>à</b> ce voyage.</td><td class="pr">J'<b>y</b> ai renoncé. / J'ai renoncé <b>à elle</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">remercier</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">благодарить (за)</td><td>Je te remercie <b>de</b> ton aide.</td><td class="pr">Je t'<b>en</b> remercie.</td></tr>
+  <tr data-prep="a"><td><span class="verb">rendre visite</span> <span class="prep prep-a">à</span> qqn</td><td class="ru">навещать (кого) ⚠️ только à!</td><td>Je rends visite <b>à</b> ma grand-mère.</td><td class="pr">Je <b>lui</b> rends visite.</td></tr>
+  <tr data-prep="a"><td><span class="verb">répondre</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">отвечать</td><td>Réponds <b>à</b> ma question.</td><td class="pr">Réponds-<b>y</b> ! / Réponds-<b>lui</b> !</td></tr>
+  <tr data-prep="a"><td><span class="verb">ressembler</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">быть похожим на</td><td>Tu ressembles <b>à</b> ton père.</td><td class="pr">Tu <b>lui</b> ressembles.</td></tr>
+  <tr data-prep="a"><td><span class="verb">réussir</span> <span class="prep prep-a">à</span> faire qqch</td><td class="ru">удаваться, преуспевать</td><td>J'ai réussi <b>à</b> finir.</td><td class="pr">J'<b>y</b> ai réussi.</td></tr>
+  <tr data-prep="de"><td><span class="verb">rêver</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">мечтать о / видеть во сне</td><td>Je rêve <b>de</b> voyager.</td><td class="pr">J'<b>en</b> rêve. / Je rêve <b>de lui</b>.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">rêver</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">мечтать, грезить о</td><td>Elle rêve <b>à</b> son prince charmant.</td><td class="pr">Elle <b>y</b> rêve. / Elle rêve <b>à lui</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">risquer</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">рисковать (сделать)</td><td>Tu risques <b>de</b> tomber !</td><td class="pr"><i>обычно не заменяют</i></td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">S</td></tr>
-  <tr data-prep="a"><td><span class="verb">s'adresser</span> <span class="prep prep-a">à</span> qqn</td><td class="ru">обращаться к</td><td>Adressez-vous <b>à</b> l'accueil.</td></tr>
-  <tr data-prep="a"><td><span class="verb">s'amuser</span> <span class="prep prep-a">à</span> faire qqch</td><td class="ru">забавляться, развлекаться</td><td>Les enfants s'amusent <b>à</b> dessiner.</td></tr>
-  <tr data-prep="de"><td><span class="verb">s'excuser</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">извиняться (за)</td><td>Je m'excuse <b>de</b> mon retard.</td></tr>
-  <tr data-prep="a"><td><span class="verb">s'opposer</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">противиться, выступать против</td><td>Je m'oppose <b>à</b> cette décision.</td></tr>
-  <tr data-prep="de"><td><span class="verb">se dépêcher</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">спешить (сделать)</td><td>Dépêche-toi <b>de</b> manger.</td></tr>
-  <tr data-prep="a"><td><span class="verb">se mettre</span> <span class="prep prep-a">à</span> faire qqch</td><td class="ru">приниматься / начинать</td><td>Il s'est mis <b>à</b> pleuvoir.</td></tr>
-  <tr data-prep="de"><td><span class="verb">se moquer</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">насмехаться / не обращать внимания</td><td>Ne te moque pas <b>de</b> moi.</td></tr>
-  <tr data-prep="de"><td><span class="verb">se servir</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">пользоваться</td><td>Je me sers <b>de</b> ce dictionnaire.</td></tr>
-  <tr data-prep="de"><td><span class="verb">se souvenir</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">помнить (о)</td><td>Je me souviens <b>de</b> toi.</td></tr>
-  <tr data-prep="a"><td><span class="verb">servir</span> <span class="prep prep-a">à</span> faire qqch / qqn</td><td class="ru">служить для</td><td>Ça sert <b>à</b> couper le pain.</td></tr>
-  <tr data-prep="a"><td><span class="verb">s'inscrire</span> <span class="prep prep-a">à</span> qqch</td><td class="ru">записываться (на)</td><td>Je m'inscris <b>à</b> un cours de danse.</td></tr>
-  <tr data-prep="a"><td><span class="verb">s'intéresser</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">интересоваться</td><td>Je m'intéresse <b>à</b> l'histoire.</td></tr>
-  <tr data-prep="de"><td><span class="verb">s'occuper</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">заниматься / заботиться</td><td>Je m'occupe <b>des</b> enfants.</td></tr>
-  <tr data-prep="both"><td><span class="verb">souhaiter</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">желать (кому)</td><td>Je te souhaite <b>de</b> réussir.</td></tr>
-  <tr data-prep="both"><td><span class="verb">suggérer</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">предлагать (кому)</td><td>Je te suggère <b>de</b> partir tôt.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">S</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">s'adresser</span> <span class="prep prep-a">à</span> qqn</td><td class="ru">обращаться к</td><td>Adressez-vous <b>à</b> l'accueil.</td><td class="pr">Adressez-vous <b>à elle</b>.</td></tr>
+  <tr data-prep="a"><td><span class="verb">s'amuser</span> <span class="prep prep-a">à</span> faire qqch</td><td class="ru">забавляться, развлекаться</td><td>Les enfants s'amusent <b>à</b> dessiner.</td><td class="pr">Ils s'<b>y</b> amusent.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">s'attacher</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">привязываться к</td><td>Il s'est attaché <b>à</b> ce chien.</td><td class="pr">Il s'<b>y</b> est attaché. / Il s'est attaché <b>à lui</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">s'excuser</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">извиняться (за)</td><td>Je m'excuse <b>de</b> mon retard.</td><td class="pr">Je m'<b>en</b> excuse.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">s'opposer</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">противиться, выступать против</td><td>Je m'oppose <b>à</b> cette décision.</td><td class="pr">Je m'<b>y</b> oppose. / Je m'oppose <b>à lui</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">se dépêcher</span> <span class="prep prep-de">de</span> faire qqch</td><td class="ru">спешить (сделать)</td><td>Dépêche-toi <b>de</b> manger.</td><td class="pr">Dépêche-toi.</td></tr>
+  <tr data-prep="a"><td><span class="verb">se mettre</span> <span class="prep prep-a">à</span> faire qqch</td><td class="ru">приниматься / начинать</td><td>Il s'est mis <b>à</b> pleuvoir.</td><td class="pr">Il s'<b>y</b> est mis.</td></tr>
+  <tr data-prep="de"><td><span class="verb">se moquer</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">насмехаться / не обращать внимания</td><td>Ne te moque pas <b>de</b> moi.</td><td class="pr">Ne t'<b>en</b> moque pas. / Ne te moque pas <b>de moi</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">se servir</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">пользоваться</td><td>Je me sers <b>de</b> ce dictionnaire.</td><td class="pr">Je m'<b>en</b> sers. / Je me sers <b>de lui</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">se souvenir</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">помнить (о)</td><td>Je me souviens <b>de</b> toi.</td><td class="pr">Je m'<b>en</b> souviens. / Je me souviens <b>de toi</b>.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">s'habituer</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">привыкать к</td><td>Je m'habitue <b>à</b> ma nouvelle vie.</td><td class="pr">Je m'<b>y</b> habitue. / Je m'habitue <b>à elle</b>.</td></tr>
+  <tr data-prep="a"><td><span class="verb">servir</span> <span class="prep prep-a">à</span> faire qqch / qqn</td><td class="ru">служить для</td><td>Ça sert <b>à</b> couper le pain.</td><td class="pr"><i>обычно не заменяют</i></td></tr>
+  <tr data-prep="a"><td><span class="verb">s'inscrire</span> <span class="prep prep-a">à</span> qqch</td><td class="ru">записываться (на)</td><td>Je m'inscris <b>à</b> un cours de danse.</td><td class="pr">Je m'<b>y</b> inscris.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">s'intéresser</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">интересоваться</td><td>Je m'intéresse <b>à</b> l'histoire.</td><td class="pr">Je m'<b>y</b> intéresse. / Je m'intéresse <b>à lui</b>.</td></tr>
+  <tr data-prep="de"><td><span class="verb">s'occuper</span> <span class="prep prep-de">de</span> qqch / qqn</td><td class="ru">заниматься / заботиться</td><td>Je m'occupe <b>des</b> enfants.</td><td class="pr">Je m'<b>en</b> occupe. / Je m'occupe <b>d'eux</b>.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">songer</span> <span class="prep prep-a">à</span> qqch / qqn</td><td class="ru">думать о, помышлять</td><td>Je songe <b>à</b> mes vacances.</td><td class="pr">J'<b>y</b> songe. / Je songe <b>à lui</b>.</td></tr>
+  <tr data-prep="both"><td><span class="verb">souhaiter</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">желать (кому)</td><td>Je te souhaite <b>de</b> réussir.</td><td class="pr">Je te <b>le</b> souhaite.</td></tr>
+  <tr data-prep="both"><td><span class="verb">suggérer</span> <span class="prep prep-a">à</span> qqn <span class="prep prep-de">de</span> faire qqch</td><td class="ru">предлагать (кому)</td><td>Je te suggère <b>de</b> partir tôt.</td><td class="pr">Je te <b>le</b> suggère.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">T</td></tr>
-  <tr data-prep="a"><td><span class="verb">téléphoner</span> <span class="prep prep-a">à</span> qqn</td><td class="ru">звонить (кому) ⚠️ только à!</td><td>Je téléphone <b>à</b> ma mère.</td></tr>
-  <tr data-prep="a"><td><span class="verb">tenir</span> <span class="prep prep-a">à</span> qqch / qqn / faire qqch</td><td class="ru">дорожить / придавать значение</td><td>Je tiens <b>à</b> toi. / Je tiens <b>à</b> partir.</td></tr>
-  <tr data-prep="a"><td><span class="verb">transmettre</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">передавать (что кому)</td><td>Transmets-lui mes salutations.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">T</td></tr>
+  <tr data-prep="a"><td><span class="verb">téléphoner</span> <span class="prep prep-a">à</span> qqn</td><td class="ru">звонить (кому) ⚠️ только à!</td><td>Je téléphone <b>à</b> ma mère.</td><td class="pr">Je <b>lui</b> téléphone.</td></tr>
+  <tr data-tonic="1" data-prep="a"><td><span class="tonic-mark" title="à + moi, toi, lui…">⚠️</span> <span class="verb">tenir</span> <span class="prep prep-a">à</span> qqch / qqn / faire qqch</td><td class="ru">дорожить / придавать значение</td><td>Je tiens <b>à</b> toi. / Je tiens <b>à</b> partir.</td><td class="pr">J'<b>y</b> tiens. / Je tiens <b>à toi</b>.</td></tr>
+  <tr data-prep="a"><td><span class="verb">transmettre</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">передавать (что кому)</td><td>Transmets-lui mes salutations.</td><td class="pr">Transmets-<b>les-lui</b>.</td></tr>
 
-  <tr class="section"><td colspan="3" class="letter-section">V</td></tr>
-  <tr data-prep="a"><td><span class="verb">vendre</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">продавать (что кому)</td><td>Il a vendu sa voiture <b>à</b> son voisin.</td></tr>
-  <tr data-prep="a"><td><span class="verb">voler</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">красть (что у кого)</td><td>On m'a volé mon sac.</td></tr>
+  <tr class="section"><td colspan="4" class="letter-section">V</td></tr>
+  <tr data-prep="a"><td><span class="verb">vendre</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">продавать (что кому)</td><td>Il a vendu sa voiture <b>à</b> son voisin.</td><td class="pr">Il <b>la lui</b> a vendue.</td></tr>
+  <tr data-prep="a"><td><span class="verb">voler</span> qqch <span class="prep prep-a">à</span> qqn</td><td class="ru">красть (что у кого)</td><td>On m'a volé mon sac.</td><td class="pr">On me <b>l'</b>a volé.</td></tr>
 
   </tbody>
   </table>
@@ -274,6 +326,7 @@ function update() {
     if (currentFilter === 'a') matchFilter = prep === 'a';
     else if (currentFilter === 'de') matchFilter = prep === 'de';
     else if (currentFilter === 'both') matchFilter = prep === 'both';
+    else if (currentFilter === 'tonic') matchFilter = r.dataset.tonic === '1';
     const show = matchSearch && matchFilter;
     r.classList.toggle('hidden', !show);
     if (show) visible++;
