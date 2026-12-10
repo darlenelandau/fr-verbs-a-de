@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Местоимения: le, lui, y, en</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .modes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+  .mode-btn {
+    padding: 8px 18px; border: 2px solid #d4cdb8; background: #fff; border-radius: 20px;
+    cursor: pointer; font-size: 15px; font-weight: 600; color: #444;
+  }
+  .mode-btn.active { background: #b03a2e; border-color: #b03a2e; color: #fff; }
+  details.rule {
+    max-width: 720px; margin: 0 auto 18px; background: #fff; border-radius: 10px;
+    border-left: 4px solid #7a3fa0; padding: 10px 16px; font-size: 14px;
+  }
+  details.rule summary { cursor: pointer; font-weight: 700; color: #7a3fa0; }
+  details.rule ul { margin: 8px 0 4px; padding-left: 20px; }
+  details.rule li { margin-bottom: 4px; }
+  .box {
+    max-width: 720px; margin: 0 auto; background: #fff; border-radius: 16px;
+    padding: 26px 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+  .top { display: flex; justify-content: space-between; color: #888; font-size: 13px; margin-bottom: 14px; }
+  .task { color: #666; font-size: 14px; margin-bottom: 6px; }
+  .sentence { font-size: 24px; line-height: 1.5; margin-bottom: 20px; }
+  .sentence u { text-decoration: none; background: #fff1c9; border-bottom: 3px solid #e0a800; padding: 0 3px; border-radius: 3px; }
+  .sentence .given { background: #ece3f3; border-bottom: 3px solid #b99ad1; padding: 0 3px; border-radius: 3px; }
+  .slots { font-size: 22px; margin-bottom: 18px; min-height: 34px; }
+  .slot {
+    display: inline-block; min-width: 64px; text-align: center; border-bottom: 3px solid #bbb;
+    margin: 0 4px; padding: 0 6px; font-weight: 700; color: #b03a2e;
+  }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .grp { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .grp-label { font-size: 11px; color: #999; text-align: center; }
+  .opt {
+    min-width: 64px; padding: 10px 14px; font-size: 18px; font-weight: 600;
+    border: 2px solid #d4cdb8; background: #faf8f1; border-radius: 10px; cursor: pointer; color: #2c2c2c;
+  }
+  .opt:hover:not(:disabled) { border-color: #b03a2e; background: #fff; }
+  .opt:disabled { cursor: default; opacity: .55; }
+  .opt.right { background: #e3f4df; border-color: #3c8a32; color: #22601b; opacity: 1; }
+  .opt.wrong { background: #fde8e6; border-color: #b03a2e; color: #b03a2e; opacity: 1; }
+  .opt .k { font-size: 11px; color: #aaa; margin-left: 4px; font-weight: 400; }
+  .fb { margin-top: 20px; padding: 14px 16px; border-radius: 10px; font-size: 15px; display: none; }
+  .fb.show { display: block; }
+  .fb.ok { background: #e9f6e6; color: #22601b; }
+  .fb.no { background: #fdeeec; color: #8a2a20; }
+  .fb .ans { font-size: 20px; font-weight: 700; margin-bottom: 4px; color: #2c2c2c; }
+  .fb .ans b { color: #b03a2e; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; }
+  .btn { padding: 10px 22px; border-radius: 10px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .btn-next { background: #b03a2e; color: #fff; display: none; }
+  .btn-next.show { display: inline-block; }
+  .btn-undo { background: #eee; color: #555; }
+  .done { text-align: center; font-size: 18px; padding: 20px 0; }
+  .done b { color: #b03a2e; font-size: 30px; }
+  @media (max-width: 600px) {
+    .sentence { font-size: 20px; }
+    .opt { min-width: 52px; padding: 9px 10px; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">🇫🇷 Verbes <span>à / de</span></a>
+  <div class="nav-links">
+    <a href="index.html">Главная</a>
+    <a href="table.html">Таблица</a>
+    <a href="flashcards.html">Карточки</a>
+    <a href="pronoms.html" class="active">Местоимения</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h1>le, lui, y, en</h1>
+  <p class="subtitle">Замени выделенную часть местоимением</p>
+
+  <div class="modes">
+    <button class="mode-btn active" data-mode="one">1. le или lui?</button>
+    <button class="mode-btn" data-mode="two">2. Два местоимения: порядок</button>
+  </div>
+
+  <details class="rule">
+    <summary>Подсказка: правило</summary>
+    <ul>
+      <li><b>Без предлога</b> (кого? что?) + le/la/les, mon, ce… → <b>le, la, les</b>. <i>J'appelle Marie → Je l'appelle.</i></li>
+      <li><b>à + человек</b> (кому?) → <b>lui</b> (один), <b>leur</b> (несколько). <i>Je téléphone à Marie → Je lui téléphone.</i></li>
+      <li><b>à + вещь / место</b> → <b>y</b>. <i>Je réponds à la question → J'y réponds.</i></li>
+      <li><b>de + вещь</b>, или <b>un, des, du</b>, число → <b>en</b>. <i>J'ai trois frères → J'en ai trois.</i></li>
+      <li>⚠️ Ловушки: <b>aider, appeler, écouter, remercier, attendre</b> + человек без предлога → <b>le/la/les</b>. А <b>téléphoner, répondre, ressembler, parler, demander à</b> → <b>lui/leur</b>.</li>
+      <li><b>Порядок:</b> me, te, nous, vous → le, la, les → lui, leur → y → en.<br>Запоминалка: «я/ты/мы/вы» → «его» → «ему» → «там» → «этого». <i>Je le lui donne. Je lui en offre.</i></li>
+    </ul>
+  </details>
+
+  <div class="box" id="box"></div>
+</div>
+
+<script>
+// ===== Режим 1: одно местоимение =====
+// s: предложение, [..] = что заменить; a: ответ; r: правильное предложение; w: почему
+const ONE = [
+  {s:"Je téléphone [à ma mère].", a:"lui", r:"Je <b>lui</b> téléphone.", w:"téléphoner <b>à</b> + человек → lui."},
+  {s:"Je regarde [le film].", a:"le", r:"Je <b>le</b> regarde.", w:"Без предлога, le film (м. р.) → le."},
+  {s:"J'aime [cette chanson].", a:"la", r:"Je <b>l'</b>aime.", w:"Без предлога, cette chanson (ж. р.) → la. Перед гласной la → l'."},
+  {s:"Je parle [à mes amis].", a:"leur", r:"Je <b>leur</b> parle.", w:"parler <b>à</b> + несколько человек → leur."},
+  {s:"Je vois [mes grands-parents] le dimanche.", a:"les", r:"Je <b>les</b> vois le dimanche.", w:"Без предлога, множественное число → les."},
+  {s:"J'écris [à ma sœur].", a:"lui", r:"Je <b>lui</b> écris.", w:"écrire <b>à</b> + человек → lui. Lui значит и «ему», и «ей»."},
+  {s:"Je connais [ton frère].", a:"le", r:"Je <b>le</b> connais.", w:"Без предлога → le."},
+  {s:"Je réponds [au professeur].", a:"lui", r:"Je <b>lui</b> réponds.", w:"au = à + le, человек → lui."},
+  {s:"Je réponds [à la question].", a:"y", r:"J'<b>y</b> réponds.", w:"à + вещь (не человек) → y."},
+  {s:"Je vais [à Paris].", a:"y", r:"J'<b>y</b> vais.", w:"à + место → y."},
+  {s:"Je bois [du café].", a:"en", r:"J'<b>en</b> bois.", w:"du (частичный артикль) → en."},
+  {s:"J'ai [trois frères].", a:"en", r:"J'<b>en</b> ai trois.", w:"Число → en, а число остаётся в конце."},
+  {s:"J'aide [ma voisine].", a:"la", r:"Je <b>l'</b>aide.", w:"⚠️ Ловушка: aider <b>qqn</b> без предлога (помогать кого-то, а не кому-то) → la."},
+  {s:"Je ressemble [à mon père].", a:"lui", r:"Je <b>lui</b> ressemble.", w:"ressembler <b>à</b> + человек → lui."},
+  {s:"J'attends [le bus].", a:"le", r:"Je <b>l'</b>attends.", w:"attendre без предлога → le (перед гласной l')."},
+  {s:"J'écoute [mes parents].", a:"les", r:"Je <b>les</b> écoute.", w:"⚠️ écouter <b>qqn</b> без предлога → les."},
+  {s:"Je donne un cadeau [à mes enfants].", a:"leur", r:"Je <b>leur</b> donne un cadeau.", w:"donner qqch <b>à</b> + несколько человек → leur."},
+  {s:"Je parle [de mon travail].", a:"en", r:"J'<b>en</b> parle.", w:"de + вещь → en."},
+  {s:"Je pense [à mes vacances].", a:"y", r:"J'<b>y</b> pense.", w:"à + вещь / идея → y."},
+  {s:"Je demande [à mon chef].", a:"lui", r:"Je <b>lui</b> demande.", w:"demander <b>à</b> + человек → lui."},
+  {s:"J'appelle [Marie].", a:"la", r:"Je <b>l'</b>appelle.", w:"⚠️ appeler <b>qqn</b> без предлога → la. Сравни: je <b>lui</b> téléphone."},
+  {s:"Je remercie [mes amis].", a:"les", r:"Je <b>les</b> remercie.", w:"⚠️ remercier <b>qqn</b> без предлога → les."},
+  {s:"Je dis bonjour [aux voisins].", a:"leur", r:"Je <b>leur</b> dis bonjour.", w:"aux = à + les, люди → leur."},
+  {s:"Je prends [le train].", a:"le", r:"Je <b>le</b> prends.", w:"Без предлога → le."},
+  {s:"J'ai besoin [de ce livre].", a:"en", r:"J'<b>en</b> ai besoin.", w:"avoir besoin <b>de</b> + вещь → en."},
+  {s:"Je fais confiance [à mes collègues].", a:"leur", r:"Je <b>leur</b> fais confiance.", w:"faire confiance <b>à</b> + люди → leur."},
+  {s:"Je cherche [mes clés].", a:"les", r:"Je <b>les</b> cherche.", w:"chercher без предлога (искать что) → les."},
+  {s:"Je rends visite [à ma grand-mère].", a:"lui", r:"Je <b>lui</b> rends visite.", w:"rendre visite <b>à</b> + человек → lui."},
+  {s:"J'ai acheté [des pommes].", a:"en", r:"J'<b>en</b> ai acheté.", w:"des → en."},
+  {s:"Je m'intéresse [à la musique].", a:"y", r:"Je m'<b>y</b> intéresse.", w:"à + вещь → y."},
+  {s:"Je sers le dîner [aux invités].", a:"leur", r:"Je <b>leur</b> sers le dîner.", w:"aux + люди → leur."},
+  {s:"J'invite [Paul et Léa].", a:"les", r:"Je <b>les</b> invite.", w:"inviter без предлога → les."},
+  {s:"Je conseille [à mon ami] de partir.", a:"lui", r:"Je <b>lui</b> conseille de partir.", w:"conseiller <b>à</b> qqn → lui."},
+  {s:"Je comprends [la règle].", a:"la", r:"Je <b>la</b> comprends.", w:"Без предлога, ж. р. → la."},
+  {s:"Je n'ai pas [de voiture].", a:"en", r:"Je n'<b>en</b> ai pas.", w:"pas de → en."},
+  {s:"Je montre la photo [à Lucas].", a:"lui", r:"Je <b>lui</b> montre la photo.", w:"montrer qqch <b>à</b> qqn → lui."},
+];
+const ONE_OPTS = ["le","la","les","lui","leur","y","en"];
+
+// ===== Режим 2: два местоимения =====
+// [..] = заменить, {..} = местоимение уже в предложении; a: ответ по порядку
+const TWO = [
+  {s:"Je donne [le livre] [à Marie].", a:["le","lui"], r:"Je <b>le lui</b> donne.", w:"le livre → le (группа 2), à Marie → lui (группа 3)."},
+  {s:"Je montre [les photos] [à mes parents].", a:["les","leur"], r:"Je <b>les leur</b> montre.", w:"les (2) → leur (3)."},
+  {s:"Paul {m'}envoie [la lettre].", a:["me","la"], r:"Paul <b>me l'</b>envoie.", w:"me (1) → la (2). Перед гласной la → l'."},
+  {s:"Le prof {nous} explique [la règle].", a:["nous","la"], r:"Le prof <b>nous l'</b>explique.", w:"nous (1) → la (2)."},
+  {s:"J'offre [des fleurs] [à ma mère].", a:["lui","en"], r:"Je <b>lui en</b> offre.", w:"à ma mère → lui (3), des fleurs → en (5)."},
+  {s:"Il {vous} prête [sa voiture].", a:["vous","la"], r:"Il <b>vous la</b> prête.", w:"vous (1) → la (2)."},
+  {s:"Je mets [les clés] [dans le sac].", a:["les","y"], r:"Je <b>les y</b> mets.", w:"les (2) → y (4, место)."},
+  {s:"Je dis [la vérité] [à mon frère].", a:["la","lui"], r:"Je <b>la lui</b> dis.", w:"la (2) → lui (3)."},
+  {s:"Elle raconte [des histoires] [aux enfants].", a:["leur","en"], r:"Elle <b>leur en</b> raconte.", w:"aux enfants → leur (3), des histoires → en (5)."},
+  {s:"Je peux expliquer [le mode d'emploi] [à ton père].", a:["le","lui"], r:"Je peux <b>le lui</b> expliquer.", w:"le (2) → lui (3). С pouvoir + инфинитив местоимения стоят перед инфинитивом."},
+  {s:"Tu {me} donnes [ton numéro] ?", a:["me","le"], r:"Tu <b>me le</b> donnes ?", w:"me (1) → le (2)."},
+  {s:"Je rends [les livres] [à Paul].", a:["les","lui"], r:"Je <b>les lui</b> rends.", w:"les (2) → lui (3)."},
+  {s:"Vous pouvez {me} donner [le mot de passe] ?", a:["me","le"], r:"Vous pouvez <b>me le</b> donner ?", w:"me (1) → le (2), перед инфинитивом donner."},
+  {s:"Je vais envoyer [ce message] [à mes collègues].", a:["le","leur"], r:"Je vais <b>le leur</b> envoyer.", w:"le (2) → leur (3), перед инфинитивом."},
+  {s:"Il {nous} parle [de son voyage].", a:["nous","en"], r:"Il <b>nous en</b> parle.", w:"nous (1) → en (5)."},
+  {s:"Je {vous} présente [mon mari].", a:["vous","le"], r:"Je <b>vous le</b> présente.", w:"vous (1) → le (2)."},
+  {s:"J'ai emmené [les enfants] [au parc].", a:["les","y"], r:"Je <b>les y</b> ai emmenés.", w:"les (2) → y (4). les стоит перед avoir, поэтому emmené<b>s</b>."},
+  {s:"Je demande [l'adresse] [à la voisine].", a:["la","lui"], r:"Je <b>la lui</b> demande.", w:"l'adresse (ж. р.) → la (2), à la voisine → lui (3)."},
+  {s:"Je parle [de ce projet] [à mon chef].", a:["lui","en"], r:"Je <b>lui en</b> parle.", w:"à mon chef → lui (3), de ce projet → en (5). В предложении порядок другой, но местоимения всегда идут по схеме."},
+  {s:"Elle {m'}a donné [ses clés].", a:["me","les"], r:"Elle <b>me les</b> a données.", w:"me (1) → les (2). les перед avoir, поэтому donné<b>es</b>."},
+  {s:"Il y a [du pain] ?", a:["y","en"], r:"Il <b>y en</b> a.", w:"y (4) → en (5). Il y en a, очень частая фраза."},
+  {s:"Je {t'}achète [un café] ?", a:["te","en"], r:"Je <b>t'en</b> achète un ?", w:"te (1) → en (5), un остаётся в конце."},
+];
+const GROUPS = [["me","te","nous","vous"],["le","la","les"],["lui","leur"],["y"],["en"]];
+
+// ===== Общая логика =====
+let mode = "one", deck = [], i = 0, score = 0, answered = false, picked = [];
+const box = document.getElementById("box");
+
+function shuffle(a){ a=a.slice(); for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; }
+function fmt(s){ return s.replace(/\[([^\]]+)\]/g,"<u>$1</u>").replace(/\{([^}]+)\}/g,'<span class="given">$1</span>'); }
+
+function start(m){
+  mode = m; deck = shuffle(m==="one"?ONE:TWO); i = 0; score = 0;
+  document.querySelectorAll(".mode-btn").forEach(b=>b.classList.toggle("active", b.dataset.mode===m));
+  render();
+}
+
+function render(){
+  answered = false; picked = [];
+  if (i >= deck.length) {
+    box.innerHTML = `<div class="done">Готово!<br><b>${score} / ${deck.length}</b><br><br>
+      <button class="btn btn-next show" onclick="start('${mode}')">Ещё раз</button></div>`;
+    return;
+  }
+  const it = deck[i];
+  const top = `<div class="top"><span>${i+1} / ${deck.length}</span><span>верно: ${score}</span></div>`;
+  if (mode === "one") {
+    const opts = ONE_OPTS.map((o,k)=>`<button class="opt" data-o="${o}">${o}<span class="k">${k+1}</span></button>`).join("");
+    box.innerHTML = top + `<div class="task">Каким местоимением заменить выделенное?</div>
+      <div class="sentence">${fmt(it.s)}</div><div class="opts">${opts}</div>
+      <div class="fb" id="fb"></div><div class="actions"><button class="btn btn-next" id="next">Дальше →</button></div>`;
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>checkOne(b.dataset.o));
+  } else {
+    const groups = GROUPS.map((g,n)=>`<div class="grp"><div class="grp-label">${n+1}</div>${g.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join("")}</div>`).join("");
+    box.innerHTML = top + `<div class="task">Замени выделенное (и сиреневое, если есть) двумя местоимениями. Нажми их по порядку.</div>
+      <div class="sentence">${fmt(it.s)}</div>
+      <div class="slots"><span class="slot" id="s0">&nbsp;</span><span class="slot" id="s1">&nbsp;</span></div>
+      <div class="opts">${groups}</div>
+      <div class="fb" id="fb"></div>
+      <div class="actions"><button class="btn btn-undo" id="undo">Стереть</button><button class="btn btn-next" id="next">Дальше →</button></div>`;
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickTwo(b.dataset.o));
+    document.getElementById("undo").onclick = ()=>{ if(answered) return; picked=[]; showSlots(); };
+  }
+  document.getElementById("next").onclick = next;
+}
+
+function feedback(ok, it){
+  const fb = document.getElementById("fb");
+  fb.className = "fb show " + (ok?"ok":"no");
+  fb.innerHTML = `<div class="ans">${it.r}</div>${ok?"✓ Верно. ":"✗ "}${it.w}`;
+  document.getElementById("next").classList.add("show");
+  answered = true;
+  if (ok) score++;
+}
+
+function checkOne(o){
+  if (answered) return;
+  const it = deck[i];
+  box.querySelectorAll(".opt").forEach(b=>{
+    b.disabled = true;
+    if (b.dataset.o===it.a) b.classList.add("right");
+    else if (b.dataset.o===o) b.classList.add("wrong");
+  });
+  feedback(o===it.a, it);
+}
+
+function showSlots(){
+  for (let k=0;k<2;k++) document.getElementById("s"+k).innerHTML = picked[k] || "&nbsp;";
+}
+
+function pickTwo(o){
+  if (answered || picked.length>=2) return;
+  picked.push(o); showSlots();
+  if (picked.length===2) {
+    const it = deck[i];
+    const ok = picked[0]===it.a[0] && picked[1]===it.a[1];
+    box.querySelectorAll(".opt").forEach(b=>{
+      b.disabled = true;
+      if (it.a.includes(b.dataset.o)) b.classList.add("right");
+      else if (picked.includes(b.dataset.o)) b.classList.add("wrong");
+    });
+    if (!ok) {
+      const sameSet = picked.slice().sort().join()===it.a.slice().sort().join();
+      it._extra = sameSet ? " Местоимения выбраны верно, но порядок другой." : "";
+    }
+    feedback(ok, {...it, w: (ok?"":(it._extra||"")+" ") + it.w});
+  }
+}
+
+function next(){ i++; render(); }
+
+document.addEventListener("keydown", e=>{
+  if (e.key==="Enter" || e.key===" ") { if (answered) { e.preventDefault(); next(); } return; }
+  if (mode==="one" && !answered) {
+    const n = parseInt(e.key,10);
+    if (n>=1 && n<=ONE_OPTS.length) checkOne(ONE_OPTS[n-1]);
+  }
+  if (mode==="two" && e.key==="Backspace" && !answered) { picked.pop(); showSlots(); }
+});
+
+document.querySelectorAll(".mode-btn").forEach(b=>b.onclick=()=>start(b.dataset.mode));
+start("one");
+</script>
+</body>
+</html>
